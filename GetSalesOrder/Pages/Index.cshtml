@@ -1,10 +1,47 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Sales Order Lookup";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-4">
+    <h1 class="mb-4">Sales Order Lookup</h1>
+
+    <form method="post" class="row g-3 align-items-end">
+        <div class="col-md-6">
+            <label asp-for="SalesOrderNumber" class="form-label">Sales Order Number</label>
+            <input asp-for="SalesOrderNumber" class="form-control" placeholder="Enter a sales order number" />
+            <span asp-validation-for="SalesOrderNumber" class="text-danger"></span>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mt-2"></div>
+
+    @if (Model.Message is not null)
+    {
+        <div class="alert alert-info mt-3" role="alert">@Model.Message</div>
+    }
+
+    @if (Model.SalesOrder is not null)
+    {
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th>Order Number</th>
+                    <th>Customer Number</th>
+                    <th>Document Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.SalesOrder.Number</td>
+                    <td>@Model.SalesOrder.CustomerNumber</td>
+                    <td>@(Model.SalesOrder.DocumentDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                </tr>
+            </tbody>
+        </table>
+    }
 </div>

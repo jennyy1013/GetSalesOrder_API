@@ -17,6 +17,7 @@
 - Use structured logging.
 - Never hardcode credentials or secrets.
 - Avoid unnecessary abstractions and complexity.
+- Keep method and constructor declarations and calls with fewer than five parameters on one line; format those with five or more parameters across multiple lines.
 
 ## Validation
 - Explain the implementation plan before major changes.
@@ -26,8 +27,3 @@
 - Do not modify unrelated code.
 - Report errors and unresolved issues.
 
-## Response language
-- Always respond to the user in Korean, including explanations, summaries, and follow-up questions. Keep code, identifiers, commands, and file paths in their original form when needed.
-
-
-https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions?utm_source=chatgpt.com

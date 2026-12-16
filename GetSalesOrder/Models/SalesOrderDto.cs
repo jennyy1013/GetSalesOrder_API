@@ -4,6 +4,9 @@ namespace GetSalesOrder.Models
 {
     public sealed class SalesOrderDto
     {
+        [JsonPropertyName("@odata.etag")]
+        public string? ETag { get; init; }
+
         [JsonPropertyName("id")]
         public Guid Id { get; init; }
 

@@ -38,10 +38,22 @@
             <tbody>
                 <tr>
                     <td>@Model.SalesOrder.Number</td>
-                    <td>@Model.SalesOrder.CustomerNumber</td>
+                    <td>@Model.CustomerNumber</td>
                     <td>@(Model.SalesOrder.DocumentDate?.ToString("yyyy-MM-dd") ?? "-")</td>
                 </tr>
             </tbody>
         </table>
+
+        <form method="post" asp-page-handler="Update" class="row g-3 align-items-end mt-2">
+            <input type="hidden" asp-for="SalesOrderNumber" />
+            <div class="col-md-6">
+                <label asp-for="CustomerNumber" class="form-label">New Customer Number</label>
+                <input asp-for="CustomerNumber" class="form-control" />
+                <span asp-validation-for="CustomerNumber" class="text-danger"></span>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-success">Update Customer Number</button>
+            </div>
+        </form>
     }
 </div>
